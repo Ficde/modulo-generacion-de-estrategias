@@ -1,0 +1,1290 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Espacio de Repaso - FICDE</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ficde-azul-dark: #134252;
+            --ficde-azul-light: #2c5c6e;
+            --ficde-naranja: #e68161;
+            --ficde-naranja-hover: #ff9f85;
+            --tarjeta-bg: #f0f4f5;
+            --input-bg: #e2e8eb;
+            --texto-principal: #0f2d38;
+            --texto-secundario: #4a636e;
+            --verde-exito: #2e7d32;
+            --verde-bg: #c8e6c9;
+            --rojo-error: #c62828;
+            --naranja-bg: #ffe0b2;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, var(--ficde-azul-dark) 0%, #0a252e 100%);
+            min-height: 100vh;
+            color: var(--texto-principal);
+            padding: 20px;
+            background-attachment: fixed;
+        }
+
+        .container { max-width: 1200px; margin: 0 auto; }
+
+        header {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 15px 30px;
+            border-radius: 16px;
+            margin-bottom: 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .logo-img { height: 50px; width: auto; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3)); }
+
+        .module-tag {
+            background: var(--ficde-naranja);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .welcome-card {
+            background: var(--tarjeta-bg);
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+            border-bottom: 6px solid var(--ficde-naranja);
+            margin-bottom: 30px;
+        }
+
+        .welcome-title {
+            color: var(--ficde-azul-dark);
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+            font-weight: 800;
+        }
+
+        .fede-avatar-large {
+            width: 140px; height: 140px;
+            margin: 0 auto 20px;
+            border-radius: 50%;
+            background: var(--ficde-naranja);
+            padding: 5px;
+            box-shadow: 0 10px 25px rgba(230, 129, 97, 0.5);
+            cursor: pointer;
+            transition: transform 0.3s;
+            overflow: hidden;
+        }
+
+        .fede-avatar-large:hover { transform: scale(1.1); }
+
+        .fede-avatar-large img {
+            width: 100%; height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 4px solid white;
+        }
+
+        .blocks-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+        }
+
+        .block-card {
+            background: var(--tarjeta-bg);
+            padding: 30px;
+            border-radius: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            border: 2px solid transparent;
+        }
+
+        .block-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--ficde-naranja);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .block-icon {
+            font-size: 3rem; margin-bottom: 15px;
+            background: rgba(19, 66, 82, 0.1);
+            width: 70px; height: 70px;
+            display: flex; align-items: center; justify-content: center;
+            border-radius: 50%; color: var(--ficde-azul-dark);
+        }
+
+        .block-title { color: var(--ficde-azul-dark); font-size: 1.3rem; font-weight: 700; margin-bottom: 10px; }
+
+        .block-desc { color: var(--texto-secundario); font-size: 0.9rem; line-height: 1.5; }
+
+        .activity-screen {
+            display: none;
+            grid-template-columns: 280px 1fr;
+            gap: 25px;
+            align-items: start;
+        }
+
+        .activity-screen.active { display: grid; }
+
+        .tutor-sidebar {
+            background: var(--ficde-azul-light);
+            padding: 30px;
+            border-radius: 16px;
+            text-align: center;
+            color: white;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+            position: sticky; top: 20px;
+        }
+
+        .tutor-bubble {
+            background: rgba(255,255,255,0.95);
+            padding: 20px;
+            border-radius: 12px;
+            font-size: 0.95rem;
+            color: var(--ficde-azul-dark);
+            margin-top: 20px;
+            position: relative;
+            text-align: left;
+        }
+
+        .tutor-bubble::after {
+            content: '';
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            border-width: 0 10px 10px;
+            border-style: solid;
+            border-color: transparent transparent rgba(255,255,255,0.95);
+            transform: translateX(-50%);
+        }
+
+        .activity-content {
+            background: var(--tarjeta-bg);
+            padding: 40px;
+            border-radius: 16px;
+            min-height: 500px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .act-badge {
+            background: var(--ficde-naranja);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .act-title { font-size: 1.8rem; color: var(--ficde-azul-dark); margin: 15px 0; font-weight: 800; }
+
+        .act-instruction { font-size: 1.1rem; color: var(--texto-secundario); margin-bottom: 30px; }
+
+        .student-input {
+            width: 100%;
+            height: 150px;
+            padding: 20px;
+            background: var(--input-bg);
+            border: 2px solid transparent;
+            border-radius: 12px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            color: var(--ficde-azul-dark);
+            transition: all 0.3s;
+        }
+
+        .student-input:focus { background: white; border-color: var(--ficde-naranja); outline: none; }
+
+        .fill-input {
+            border: none;
+            border-bottom: 2px solid var(--ficde-naranja);
+            background: transparent;
+            font-weight: 700;
+            color: var(--ficde-azul-dark);
+            text-align: center;
+            width: 150px;
+            font-size: 1.1rem;
+        }
+
+        .btn-action {
+            width: 100%;
+            padding: 18px;
+            margin-top: 30px;
+            border: none;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            cursor: pointer;
+            background: linear-gradient(90deg, var(--ficde-naranja), #ff9f85);
+            color: white;
+            box-shadow: 0 6px 20px rgba(230, 129, 97, 0.4);
+            transition: transform 0.2s;
+        }
+
+        .btn-action:hover { transform: translateY(-3px); }
+
+        .btn-back {
+            background: transparent;
+            color: var(--texto-secundario);
+            box-shadow: none;
+            border: 2px solid #ccc;
+            margin-top: 15px;
+        }
+
+        .btn-back:hover { background: #e0e0e0; color: var(--ficde-azul-dark); }
+
+        .traffic-row, .checklist-item {
+            background: white;
+            margin-bottom: 12px;
+            padding: 15px 20px;
+            border-radius: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            border: 1px solid transparent;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .traffic-row:hover, .checklist-item:hover { border-color: var(--ficde-naranja); transform: translateX(5px); }
+
+        .traffic-btn {
+            width: 35px; height: 35px;
+            border-radius: 50%; border: 2px solid #ddd;
+            cursor: pointer;
+            opacity: 0.3;
+        }
+
+        .traffic-btn.active { opacity: 1; transform: scale(1.2); border-color: var(--ficde-azul-dark); }
+
+        .bg-green { background: #4CAF50; }
+
+        .bg-yellow { background: #FFC107; }
+
+        .bg-red { background: #f44336; }
+
+        .check-box {
+            width: 24px; height: 24px;
+            border: 2px solid #ccc;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+        }
+
+        .checklist-item.selected { border-color: var(--ficde-naranja); background: #fff5f0; }
+
+        .checklist-item.selected .check-box { background: var(--ficde-naranja); border-color: var(--ficde-naranja); color: white; }
+
+        .feedback-area {
+            margin-top: 30px;
+            padding: 25px;
+            border-radius: 12px;
+            display: none;
+            animation: slideUp 0.4s;
+        }
+
+        .feedback-success { background: var(--verde-bg); color: #1b5e20; border-left: 6px solid var(--verde-exito); }
+
+        .feedback-retry { background: var(--naranja-bg); color: #bf360c; border-left: 6px solid #ef6c00; }
+
+        .feedback-fail { background: #cfd8dc; color: #37474f; border-left: 6px solid #455a64; }
+
+        #musicToggle {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--ficde-naranja);
+            color: white;
+            border: none;
+            cursor: pointer;
+            z-index: 100;
+            font-size: 1.5rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 768px) {
+            .activity-screen { grid-template-columns: 1fr; }
+            .tutor-sidebar { display: flex; align-items: center; gap: 20px; }
+            .fede-avatar-large { width: 80px; height: 80px; }
+            .tutor-bubble::after { display: none; }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- AUDIOS MP3 - Todos en la misma carpeta -->
+    <audio id="bgMusic" loop preload="auto">
+        <source src="chill-study-desk-focus-concentration-lofi-451180.mp3" type="audio/mpeg">
+    </audio>
+
+    <audio id="saludoInicial" preload="auto" src="saludoinicial.mp3"></audio>
+    <audio id="mensaje1Ejercicios" preload="auto" src="mensaje1ejercicios.mp3"></audio>
+    <audio id="mensaje2Ejercicios" preload="auto" src="mensaje2ejercicios.mp3"></audio>
+    <audio id="mensaje3Ejercicios" preload="auto" src="mensaje3ejercicios.mp3"></audio>
+    <audio id="mensaje4Ejercicios" preload="auto" src="mensaje4ejercicios.mp3"></audio>
+    <audio id="respuestaCorrecta" preload="auto" src="respuestacorrecta.mp3"></audio>
+    <audio id="primerError" preload="auto" src="primererror.mp3"></audio>
+    <audio id="segundoError" preload="auto" src="segundoerror.mp3"></audio>
+    <audio id="loLograste" preload="auto" src="lolograste.mp3"></audio>
+
+    <audio id="hoverSound" preload="auto" src="https://assets.mixkit.co/active_storage/sfx/2571/2571-preview.m4a"></audio>
+    <audio id="clickSound" preload="auto" src="https://assets.mixkit.co/active_storage/sfx/2568/2568-preview.m4a"></audio>
+    <audio id="successSound" preload="auto" src="https://assets.mixkit.co/active_storage/sfx/1435/1435-preview.m4a"></audio>
+
+    <button id="musicToggle" onclick="toggleMusic()">🔇</button>
+
+    <div class="container">
+        <header>
+            <div class="logo-container">
+                <img src="logo.png" alt="FICDE" class="logo-img" onerror="this.style.display='none'; document.getElementById('altLogo').style.display='block'">
+                <h2 id="altLogo" style="display:none; color:white; font-weight:800;">FICDE</h2>
+            </div>
+            <div class="module-tag">Módulo Generación de estrategias</div>
+        </header>
+
+        <div id="selectionScreen">
+            <div class="welcome-card">
+                <div class="fede-avatar-large" onclick="playAudio('saludoInicial')">
+                    <img src="personaje.gif" alt="Fede">
+                </div>
+                <h1 class="welcome-title">Espacio de Repaso Interactivo</h1>
+                <p style="color: var(--texto-secundario); font-size: 1.1rem;">Donde el conocimiento se convierte en acción</p>
+            </div>
+
+            <div class="blocks-grid">
+                <div class="block-card" onclick="startModule('sintesis')">
+                    <div class="block-icon">🧠</div>
+                    <div class="block-title">Síntesis</div>
+                    <div class="block-desc">Concepto de estrategia y sus componentes clave, planificación, análisis y  toma de decisiones orientadas a objetivos.</div>
+                </div>
+
+                <div class="block-card" onclick="startModule('analisis')">
+                    <div class="block-icon">🔍</div>
+                    <div class="block-title">Análisis Crítico</div>
+                    <div class="block-desc">Estrategia como un proceso continuo, importancia del contexto, objetivos claros y evaluación, para evitar la improvisación.</div>
+                </div>
+
+                <div class="block-card" onclick="startModule('escenarios')">
+                    <div class="block-icon">🎬</div>
+                    <div class="block-title">Escenarios</div>
+                    <div class="block-desc">Falta de dirección, coherencia estratégica ,necesidad de adaptar decisiones al contexto.</div>
+                </div>
+
+                <div class="block-card" onclick="startModule('practica')">
+                    <div class="block-icon">⚡</div>
+                    <div class="block-title">Práctica</div>
+                    <div class="block-desc">Diseñar, implementar, evaluar y ajustar estrategias de manera ordenada y efectiva</div>
+                </div>
+            </div>
+        </div>
+
+        <div id="activityScreen" class="activity-screen">
+            <div class="tutor-sidebar">
+                <div class="fede-avatar-large" style="width: 100px; height: 100px; border-color: var(--ficde-naranja);" onclick="replayTutorMessage()">
+                    <img src="personaje.gif" alt="Fede">
+                </div>
+                <div style="flex:1;">
+                    <h3 style="color:var(--ficde-naranja); margin-bottom:5px;">Tutor Fede</h3>
+                    <div class="tutor-bubble" id="tutorMessage"></div>
+                </div>
+            </div>
+
+            <div class="activity-content" id="activityContainer"></div>
+        </div>
+    </div>
+
+    <script>
+        // ===== GESTIÓN DE AUDIO MP3 =====
+        const audioFiles = {
+            saludoInicial: document.getElementById('saludoInicial'),
+            mensaje1: document.getElementById('mensaje1Ejercicios'),
+            mensaje2: document.getElementById('mensaje2Ejercicios'),
+            mensaje3: document.getElementById('mensaje3Ejercicios'),
+            mensaje4: document.getElementById('mensaje4Ejercicios'),
+            correcto: document.getElementById('respuestaCorrecta'),
+            error1: document.getElementById('primerError'),
+            error2: document.getElementById('segundoError'),
+            lolograste: document.getElementById('loLograste')
+        };
+
+        function playAudio(audioKey) {
+            if (audioFiles[audioKey]) {
+                audioFiles[audioKey].currentTime = 0;
+                audioFiles[audioKey].play().catch(err => console.log('Error al reproducir audio:', err));
+            }
+        }
+
+        const bgMusic = document.getElementById('bgMusic');
+        const clickSoundEl = document.getElementById('clickSound');
+        const successSoundEl = document.getElementById('successSound');
+        const hoverSoundEl = document.getElementById('hoverSound');
+
+        let musicOn = false;
+        let audioUnlocked = false;
+
+        function unlockAudio() {
+            if (audioUnlocked) return;
+            [clickSoundEl, successSoundEl, hoverSoundEl].forEach(a => {
+                a.volume = 0;
+                const p = a.play();
+                if (p) p.then(() => { a.pause(); a.currentTime = 0; a.volume = 1; }).catch(()=>{});
+            });
+            audioUnlocked = true;
+        }
+
+        document.addEventListener('pointerdown', unlockAudio, { once: true });
+        document.addEventListener('keydown', unlockAudio, { once: true });
+
+        function toggleMusic() {
+            unlockAudio();
+            if (!musicOn) {
+                bgMusic.volume = 0.1;
+                bgMusic.play().catch(() => {});
+                document.getElementById('musicToggle').innerText = '🎵';
+            } else {
+                bgMusic.pause();
+                document.getElementById('musicToggle').innerText = '🔇';
+            }
+            musicOn = !musicOn;
+        }
+
+        function playSound(type) {
+            if (!audioUnlocked) return;
+            try {
+                if (type === 'click') { clickSoundEl.currentTime=0; clickSoundEl.volume=0.8; clickSoundEl.play().catch(()=>{}); }
+                if (type === 'success') { successSoundEl.currentTime=0; successSoundEl.volume=0.8; successSoundEl.play().catch(()=>{}); }
+                if (type === 'hover') { hoverSoundEl.currentTime=0; hoverSoundEl.volume=0.2; hoverSoundEl.play().catch(()=>{}); }
+            } catch (e) {}
+        }
+
+        function wireUiSounds() {
+            document.querySelectorAll('.block-card, .btn-action, .checklist-item, .traffic-row, .fede-avatar-large').forEach(el => {
+                if (el.dataset.sound === '1') return;
+                el.dataset.sound = '1';
+                el.addEventListener('mouseenter', () => playSound('hover'));
+                el.addEventListener('click', () => playSound('click'));
+            });
+        }
+
+        window.addEventListener('load', wireUiSounds);
+
+        // ===== NORMALIZACIÓN DE TEXTO =====
+        function normalizar(txt) {
+            return txt
+                .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+                .toLowerCase();
+        }
+
+        // ===== ACTIVIDADES: validaciones de texto simplificadas ===
+const modules = {
+
+    // ===================== SÍNTESIS =====================
+    sintesis: [
+        {
+            type: 'text',
+            badge: 'Pensamiento estratégico',
+            title: 'Concepto de estrategia',
+            instruction: 'Explica con tus palabras qué se entiende por estrategia en un contexto organizacional o digital.',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                let c = 0;
+                if (v.includes('estrategia') || v.includes('conjunto')) c++;
+                if (v.includes('orientar') || v.includes('decisiones')) c++;
+                if (v.includes('planificadas') || v.includes('acciones') || v.includes('disponibles')) c++;
+                return c >= 2;
+            },
+            tutor: 'Pensá en elegir un camino para lograr un objetivo.',
+            explanation: 'La estrategia es un conjunto de decisiones planificadas que permiten orientar acciones para alcanzar objetivos definidos. Implica analizar la situación, evaluar opciones y elegir el camino más adecuado según los recursos disponibles.'
+        },
+        {
+            type: 'text',
+            badge: 'Proceso estratégico',
+            title: 'Importancia de planificar',
+            instruction: 'Explica por qué la planificación es un componente central de toda estrategia.',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                let c = 0;
+                if (v.includes('planifica')) c++;
+                if (v.includes('clave') || v.includes('anticiparse')) c++;
+                if (v.includes('escenarios') || v.includes('estrategia') || v.includes('objetivos')) c++;
+                return c >= 2;
+            },
+            tutor: 'Pensá en actuar con intención y no al azar.',
+            explanation: 'La planificación es clave porque permite anticiparse a escenarios, ordenar acciones y reducir la improvisación. Una estrategia sin planificación pierde coherencia y dificulta el logro de objetivos.'
+        },
+        {
+            type: 'checklist',
+            badge: 'Elementos de la estrategia',
+            title: 'Identificación correcta',
+            instruction: 'Marcá cuáles de los siguientes elementos forman parte de una estrategia.',
+            items: [
+                { text: 'Definición de objetivos', correct: true },
+                { text: 'Análisis de la situación', correct: true },
+                { text: 'Evaluación de resultados', correct: true },
+                { text: 'Toma de decisiones', correct: true },
+                { text: 'Acciones sin rumbo', correct: false }
+            ],
+            tutor: 'Pensá en un proceso ordenado.',
+            explanation: 'Una estrategia integra objetivos claros, análisis, decisiones y evaluación para ajustar el rumbo cuando es necesario.'
+        },
+        {
+            type: 'text',
+            badge: 'Toma de decisiones',
+            title: 'Rol del análisis',
+            instruction: 'Explica por qué el análisis previo es fundamental antes de definir una estrategia.',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                let c = 0;
+                if (v.includes('analisis') || v.includes('previo')) c++;
+                if (v.includes('comprender') || v.includes('contexto')) c++;
+                if (v.includes('identificar') || v.includes('oportunidades') || v.includes('acertadas') || v.includes('posibilidad')) c++;
+                return c >= 2;
+            },
+            tutor: 'Pensá en decidir con información y no por intuición.',
+            explanation: 'El análisis previo permite comprender el contexto, identificar oportunidades y riesgos, y tomar decisiones más acertadas. Sin análisis, la estrategia se basa en suposiciones y aumenta la posibilidad de errores.'
+        },
+        {
+    type: 'blanks',
+    badge: 'Bases estratégicas',
+    title: 'Completar frases',
+    instruction: 
+        'Completá las frases.<br><br>' +
+        '1. Toda estrategia parte de la definición de __________ claros.<br>' +
+        '2. El análisis del contexto permite tomar __________ más acertadas.<br>',
+    blanks: ['objetivos', 'decisiones'],
+    tutor: 'Pensá en rumbo y elección.',
+    explanation: 'Definir objetivos y analizar el contexto son pasos esenciales para construir estrategias efectivas.'
+},
+        {
+            type: 'text',
+            badge: 'Estrategia y acción',
+            title: 'De la planificación a la práctica',
+            instruction: 'Explica la relación entre estrategia y acción.',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                return (
+                    (v.includes('estrategia') || v.includes('orienta')) &&
+                    (v.includes('acciones') || v.includes('ejecuten') || v.includes('coherente') || v.includes('objetivos'))
+                );
+            },
+            tutor: 'Piensa en llevar las ideas a la práctica.',
+            explanation: 'La estrategia orienta la acción. Permite que las acciones se ejecuten de forma coherente con los objetivos planteados, facilitando mejores resultados y un uso más eficiente de los recursos.'
+        },
+        {
+            type: 'checklist',
+            badge: 'Buenas prácticas estratégicas',
+            title: 'Acciones correctas',
+            instruction: 'Seleccioná prácticas que favorezcan una correcta generación de estrategias.',
+            items: [
+                { text: 'Analizar el contexto', correct: true },
+                { text: 'Definir objetivos claros', correct: true },
+                { text: 'Evaluar resultados', correct: true },
+                { text: 'Actuar sin planificación', correct: false }
+            ],
+            tutor: 'Pensá en orden y revisión.',
+            explanation: 'Las buenas prácticas estratégicas combinan análisis, planificación y evaluación continua.'
+        },
+        {
+            type: 'text',
+            badge: 'Evaluación estratégica',
+            title: 'Importancia del seguimiento',
+            instruction: '¿Por qué es necesario evaluar una estrategia una vez implementada?',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                let c = 0;
+                if (v.includes('Evaluar') || v.includes('estrategia') || v.includes('permite')) c++;
+                if (v.includes('identificar') || v.includes('acciones') || v.includes('seguimiento') || v.includes('entorno')) c++;
+                return c >= 2;
+            },
+            tutor: 'Pensá en corregir el rumbo.',
+            explanation: 'Evaluar una estrategia permite identificar qué acciones funcionan y cuáles necesitan ajustes. El seguimiento continuo favorece la mejora y la adaptación a cambios del entorno.'
+        },
+        {
+            type: 'traffic',
+            badge: 'Comprensión estratégica',
+            title: 'Afirmaciones sobre estrategia',
+            instruction: 'Indica si las afirmaciones son correctas o incorrectas.',
+            items: [
+                { text: 'La estrategia elimina la necesidad de análisis', color: 'red' },
+                { text: 'La estrategia orienta la toma de decisiones', color: 'green' },
+                { text: 'La evaluación forma parte del proceso estratégico', color: 'green' }
+            ],
+            tutor: 'La estrategia es pensar antes de actuar.',
+            explanation: 'La estrategia se apoya en análisis, decisiones y evaluación constante.'
+        },
+        {
+            type: 'text',
+            badge: 'Síntesis final',
+            title: 'Valor de la estrategia',
+            instruction: 'Explica por qué la generación de estrategias es clave para alcanzar objetivos.',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                return (
+                    (v.includes('genera') || v.includes('estrategias')) &&
+                    (v.includes('clave') || v.includes('sentido') || v.includes('organizada'))
+                );
+            },
+            tutor: 'Pensá en lograr metas con sentido.',
+            explanation: 'La generación de estrategias es clave porque brinda dirección, coherencia y sentido a las acciones. Permite alinear recursos y esfuerzos para alcanzar objetivos de manera organizada y eficiente.'
+        }
+    ],
+
+    // ===================== ANÁLISIS =====================
+    analisis: [
+        {
+            type: 'text',
+            badge: 'Análisis estratégico',
+            title: 'Estrategia como proceso',
+            instruction: 'Analizá por qué la estrategia no debe entenderse como una decisión aislada.',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                return (
+                    (v.includes('estrategia') || v.includes('aislada')) &&
+                    (v.includes('construye') || v.includes('interrelacionadas') || v.includes('revisan') || v.includes('proceso') || v.includes('resultados'))
+                );
+            },
+            tutor: 'Pensá en etapas y ajustes.',
+            explanation: 'La estrategia no es una decisión aislada porque se construye a partir de múltiples decisiones interrelacionadas que se revisan y ajustan con el tiempo. Considerarla un proceso permite adaptarse a cambios del contexto y mejorar los resultados.'
+        },
+        {
+            type: 'text',
+            badge: 'Pensamiento crítico',
+            title: 'Falta de estrategia',
+            instruction: 'Analizá las consecuencias de actuar sin una estrategia definida.',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                return (
+                    (v.includes('Actuar') || v.includes('estrategia') || v.includes('definida')) &&
+                    v.includes('generar') &&
+                    (v.includes('ineficiente') || v.includes('inconsistentes') || v.includes('decisiones'))
+                );
+            },
+            tutor: 'Pensá en acciones sin rumbo claro.',
+            explanation: 'Actuar sin una estrategia definida suele generar improvisación, uso ineficiente de recursos y resultados inconsistentes. La ausencia de un marco estratégico dificulta la toma de decisiones coherentes.'
+        },
+        {
+            type: 'checklist',
+            badge: 'Evaluación estratégica',
+            title: 'Señales de una mala estrategia',
+            instruction: 'Marca los indicadores que reflejan una estrategia mal definida.',
+            items: [
+                { text: 'Objetivos poco claros', correct: true },
+                { text: 'Decisiones contradictorias', correct: true },
+                { text: 'Acciones desordenadas', correct: true },
+                { text: 'Evaluación periódica', correct: false }
+            ],
+            tutor: 'Pensá en falta de coherencia.',
+            explanation: 'Una estrategia deficiente se refleja en desorden, contradicciones y falta de objetivos claros.'
+        },
+        {
+            type: 'text',
+            badge: 'Análisis del contexto',
+            title: 'Estrategia y entorno',
+            instruction: 'Analizá por qué el contexto influye en la generación de estrategias.',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                return (
+                    (v.includes('contexto') || v.includes('influye')) &&
+                    (v.includes('condiciones') || v.includes('externas')) &&
+                    (v.includes('Analizar') || v.includes('entorno') || v.includes('anticiparse'))
+                );
+            },
+            tutor: 'Pensá en factores externos.',
+            explanation: 'El contexto influye porque las condiciones externas cambian y afectan las decisiones estratégicas. Analizar el entorno permite anticiparse, adaptarse y reducir riesgos.'
+        },
+        {
+    type: 'blanks',
+    badge: 'Pensamiento estratégico',
+    title: 'Completar conceptos',
+    instruction: 
+        'Completá las frases.<br><br>' +
+        '1. Una estrategia sin análisis previo aumenta el riesgo de __________ equivocadas.<br>' +
+        '2. El análisis del entorno permite una mejor __________ a los cambios.<br>',
+    blanks: ['decisiones', 'adapta'],
+    tutor: 'Pensá en elegir y ajustarse.',
+    explanation: 'El análisis previo reduce errores y permite responder de forma estratégica a los cambios del entorno.'
+},
+        {
+            type: 'text',
+            badge: 'Estrategia y objetivos',
+            title: 'Coherencia estratégica',
+            instruction: 'Analizá la relación entre objetivos claros y coherencia estratégica.',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                return (
+                    (v.includes('objetivos') || v.includes('funcionan')) &&
+                    (v.includes('estrategia') || v.includes('definidos') || v.includes('decisiones') || v.includes('coherencia') || v.includes('propuestas'))
+                );
+            },
+            tutor: 'Pensá en acciones alineadas.',
+            explanation: 'Los objetivos claros funcionan como guía para la estrategia. Cuando están bien definidos, las decisiones y acciones mantienen coherencia y aumentan las probabilidades de alcanzar las metas propuestas.'
+        },
+        {
+            type: 'checklist',
+            badge: 'Evaluación crítica',
+            title: 'Buen análisis estratégico',
+            instruction: 'Seleccioná acciones propias de un buen análisis estratégico.',
+            items: [
+                { text: 'Revisar información disponible', correct: true },
+                { text: 'Evaluar alternativas', correct: true },
+                { text: 'Tomar decisiones impulsivas', correct: false },
+                { text: 'Considerar riesgos', correct: true }
+            ],
+            tutor: 'Pensá en decidir con información.',
+            explanation: 'El análisis estratégico se apoya en información, evaluación de opciones y consideración de riesgos.'
+        },
+        {
+            type: 'text',
+            badge: 'Estrategia y evaluación',
+            title: 'Importancia de la evaluación estratégica',
+            instruction: 'Explica por qué la evaluación estratégica es clave para que una estrategia se mantenga efectiva en el tiempo.',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                return (
+                    (v.includes('evalua') || v.includes('permite') || v.includes('estrategica')) &&
+                    (v.includes('detectar') || v.includes('oportunidades') || v.includes('mejora') || v.includes('estrategia'))
+                );
+            },
+            tutor: 'Pensá en revisar y ajustar frente a los cambios.',
+            explanation: 'La evaluación estrategica permite detectar oportunidades de mejora continua y verificar si la estrategia sigue siendo adecuada frente al contexto.'
+        },
+        {
+            type: 'traffic',
+            badge: 'Juicio crítico',
+            title: 'Afirmaciones sobre estrategia',
+            instruction: 'Indica si las afirmaciones son correctas o incorrectas.',
+            items: [
+                { text: 'La estrategia requiere análisis y revisión', color: 'green' },
+                { text: 'Una estrategia no necesita objetivos claros', color: 'red' },
+                { text: 'El contexto influye en las decisiones estratégicas', color: 'green' }
+            ],
+            tutor: 'Sin análisis, no hay estrategia.',
+            explanation: 'La estrategia se construye con análisis, objetivos y adaptación al entorno.'
+        },
+        {
+            type: 'text',
+            badge: 'Cierre crítico',
+            title: 'Estrategia como herramienta',
+            instruction: 'Analizá por qué la estrategia es una herramienta clave para la toma de decisiones.',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                return (
+                    (v.includes('estrategia') || v.includes('clave')) &&
+                    (v.includes('orienta') || v.includes('coherente') || v.includes('direcc'))
+                );
+            },
+            tutor: 'Pensá en elegir con sentido.',
+            explanation: 'La estrategia es clave porque orienta la toma de decisiones de manera coherente con los objetivos. Funciona como un marco que da dirección y reduce la improvisación.'
+        }
+    ],
+
+    // ===================== ESCENARIOS =====================
+    escenarios: [
+        {
+            type: 'text',
+            badge: 'Escenario inicial',
+            title: 'Acciones sin dirección',
+            instruction: '¿Cómo influye la falta de una estrategia que ordene y dé sentido a las acciones?',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                return (
+                    v.includes('objetivos') ||
+                    (
+                        (v.includes('refleja') || v.includes('claros') || v.includes('decisiones')) &&
+                        (v.includes('pierden') || v.includes('coherencia') || v.includes('dificulta')) &&
+                        (v.includes('logro') || v.includes('resultados') || v.includes('direcc') || v.includes('busqueda'))
+                    )
+                );
+            },
+            tutor: 'Pensá si las acciones responden a un plan.',
+            explanation: 'Sin objetivos claros, las decisiones pierden coherencia y se dificulta el logro de resultados.'
+        },
+        {
+            type: 'traffic',
+            badge: 'Análisis del escenario',
+            title: 'Evaluación de conductas',
+            instruction: 'Indica si las afirmaciones son correctas o incorrectas.',
+            items: [
+                { text: 'Definir objetivos ayuda a ordenar las acciones', color: 'green' },
+                { text: 'Actuar sin estrategia mejora los resultados', color: 'red' },
+                { text: 'La coherencia es clave en una estrategia', color: 'green' }
+            ],
+            tutor: 'Sin rumbo, no hay avance.',
+            explanation: 'La estrategia permite ordenar decisiones y acciones hacia un objetivo común.'
+        },
+        {
+            type: 'text',
+            badge: 'Contexto estratégico',
+            title: 'Decisiones sin análisis',
+            instruction: '¿Qué provoca tomar decisiones estratégicas sin analizar el contexto ni la información disponible?',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                return (
+                    (v.includes('ausencia') || v.includes('analisis')) &&
+                    (v.includes('aumenta ') || v.includes('riesgo') || v.includes('acciones'))
+                );
+            },
+            tutor: 'Pensá en decidir con datos.',
+            explanation: 'La ausencia de análisis aumenta el riesgo de errores estratégicos. Tomar decisiones sin información puede generar acciones ineficientes o contraproducentes.'
+        },
+        {
+            type: 'checklist',
+            badge: 'Evaluación del escenario',
+            title: 'Aspectos a revisar',
+            instruction: 'Marcá los aspectos que deberían revisarse en esta situación.',
+            items: [
+                { text: 'Análisis del contexto', correct: true },
+                { text: 'Decisiones impulsivas', correct: false },
+                { text: 'Disponibilidad de información', correct: true },
+                { text: 'Evaluación de alternativas', correct: true }
+            ],
+            tutor: 'Pensá en elegir con fundamento.',
+            explanation: 'El análisis previo permite reducir riesgos y mejorar la calidad de las decisiones.'
+        },
+        {
+            type: 'text',
+            badge: 'Estrategia y objetivos',
+            title: 'Metas poco claras',
+            instruction: '¿Qué pasa cuando  una estrategia se implementa sin definir objetivos concretos?',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                return (
+                    (v.includes('objetivos') || v.includes('concretos') || v.includes('estrategia')) &&
+                    (v.includes('ejecutarse') || v.includes('criterio') || v.includes('evaluar'))
+                );
+            },
+            tutor: 'Pensá en hacia dónde se quiere ir.',
+            explanation: 'Sin objetivos concretos, la estrategia pierde dirección. Las acciones pueden ejecutarse, pero sin un criterio claro para evaluar avances o resultados.'
+        },
+        {
+            type: 'traffic',
+            badge: 'Evaluación estratégica',
+            title: 'Rol de los objetivos',
+            instruction: 'Indica si las afirmaciones son correctas o incorrectas.',
+            items: [
+                { text: 'Los objetivos guían la estrategia', color: 'green' },
+                { text: 'Una estrategia puede funcionar sin metas', color: 'red' },
+                { text: 'Definir objetivos facilita la evaluación', color: 'green' }
+            ],
+            tutor: 'Objetivos claros, decisiones claras.',
+            explanation: 'Los objetivos son el punto de referencia para toda estrategia.'
+        },
+        {
+            type: 'text',
+            badge: 'Evaluación continua',
+            title: 'Estrategia desactualizada',
+            instruction: 'Analizá que sucede con una estrategia que se mantiene sin cambios a pesar de modificaciones en el contexto.',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                return (
+                    (v.includes('Mantener') || v.includes('estrategia')) &&
+                    (v.includes('adaptarla') || v.includes('obsoleta') || v.includes('responder') || v.includes('efectividad'))
+                );
+            },
+            tutor: 'Pensá en revisar el rumbo.',
+            explanation: 'Mantener una estrategia sin adaptarla puede volverse obsoleta. La falta de evaluación impide responder a cambios del entorno y reduce su efectividad.'
+        },
+        {
+            type: 'checklist',
+            badge: 'Mejora estratégica',
+            title: 'Acciones adecuadas',
+            instruction: 'Seleccioná acciones que ayuden a mejorar esta situación.',
+            items: [
+                { text: 'Evaluar resultados periódicamente', correct: true },
+                { text: 'Mantener el plan sin revisión', correct: false },
+                { text: 'Ajustar la estrategia según el contexto', correct: true },
+                { text: 'Analizar nuevas alternativas', correct: true }
+            ],
+            tutor: 'Revisar también es decidir.',
+            explanation: 'La evaluación y la adaptación permiten mantener la vigencia de la estrategia.'
+        },
+        {
+            type: 'text',
+            badge: 'Toma de decisiones',
+            title: 'Coherencia estratégica',
+            instruction: 'Analiza cómo la coherencia influye en la efectividad de una estrategia.',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                return (
+                    (v.includes('coherencia') || v.includes('estrategica')) &&
+                    (v.includes('asegura') || v.includes('decisiones') || v.includes('acciones')) &&
+                    (v.includes('alineadas') || v.includes('objetivos') || v.includes('resultados'))
+                );
+            },
+            tutor: 'Pensá en acciones alineadas.',
+            explanation: 'La coherencia estrategica asegura que las decisiones y acciones estén alineadas con los objetivos. Esto mejora la eficiencia y facilita el logro de resultados sostenidos.'
+        },
+        {
+            type: 'traffic',
+            badge: 'Cierre del bloque',
+            title: 'Enfoque estratégico',
+            instruction: 'Indica si las afirmaciones son correctas o incorrectas.',
+            items: [
+                { text: 'La estrategia requiere análisis y adaptación', color: 'green' },
+                { text: 'La coherencia mejora los resultados', color: 'green' },
+                { text: 'La evaluación no forma parte de la estrategia', color: 'red' }
+            ],
+            tutor: 'Pensar estratégicamente es revisar y ajustar.',
+            explanation: 'La estrategia es un proceso dinámico que se ajusta para alcanzar objetivos.'
+        }
+    ],
+
+    // ===================== PRÁCTICA =====================
+    practica: [
+        {
+            type: 'checklist',
+            badge: 'Inicio del proceso',
+            title: 'Preparación estratégica',
+            instruction: 'Marcá las acciones necesarias para iniciar la generación de una estrategia.',
+            items: [
+                { text: 'Actuar sin planificación', correct: false },
+                { text: 'Definir objetivos', correct: true },
+                { text: 'Analizar el contexto', correct: true },
+                { text: 'Identificar recursos', correct: true }
+            ],
+            tutor: 'Pensá en ordenar antes de actuar.',
+            explanation: 'Una estrategia sólida comienza con objetivos claros, análisis del contexto y reconocimiento de los recursos disponibles.'
+        },
+        {
+            type: 'text',
+            badge: 'Planificación',
+            title: 'Objetivos estratégicos',
+            instruction: 'Explica por qué los objetivos claros son fundamentales en una estrategia.',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                return (
+                    (v.includes('objetivos') || v.includes('brindan') || v.includes('claros') || v.includes('acciones')) &&
+                    (v.includes('estrategicas') || v.includes('acercan') || v.includes('resultado') || v.includes('definidos'))
+                );
+            },
+            tutor: 'Pensá en cómo saber si se avanza.',
+            explanation: 'Los objetivos claros brindan dirección a las acciones estrategicas y permiten evaluar si las decisiones tomadas se acercan o no al resultado esperado. Sin objetivos definidos, la estrategia pierde sentido y criterio de evaluación.'
+        },
+        {
+    type: 'blanks',
+    badge: 'Bases de la estrategia',
+    title: 'Completar frases',
+    instruction: 
+        'Completá las frases.<br><br>' +
+        '1. Toda estrategia comienza con la definición de __________ claros.<br>' +
+        '2. El análisis del contexto permite reducir __________ en la toma de decisiones.<br>',
+    blanks: ['objetivos', 'riesgos'],
+    tutor: 'Pensá en rumbo y prevención.',
+    explanation: 'Definir objetivos y analizar el contexto permite tomar decisiones más seguras y coherentes.'
+},
+        {
+            type: 'traffic',
+            badge: 'Decisiones estratégicas',
+            title: 'Evaluación de acciones',
+            instruction: 'Indica si las afirmaciones son correctas o incorrectas.',
+            items: [
+                { text: 'La estrategia orienta la toma de decisiones', color: 'green' },
+                { text: 'La improvisación reemplaza a la estrategia', color: 'red' },
+                { text: 'El análisis previo mejora las decisiones', color: 'green' }
+            ],
+            tutor: 'Decidir con análisis es decidir mejor.',
+            explanation: 'La estrategia se basa en análisis y planificación, no en improvisación.'
+        },
+        {
+            type: 'text',
+            badge: 'Implementación',
+            title: 'De la estrategia a la acción',
+            instruction: 'Explica cómo se vincula la estrategia con las acciones concretas.',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                return (
+                    (v.includes('estrategia') || v.includes('define')) &&
+                    (v.includes('ejecutan') || v.includes('acciones') || v.includes('coherencia') || v.includes('contradictorios'))
+                );
+            },
+            tutor: 'Pensá en llevar el plan a la práctica.',
+            explanation: 'La estrategia define el marco dentro del cual se ejecutan las acciones. Permite que cada acción tenga coherencia con los objetivos y evite esfuerzos aislados o contradictorios.'
+        },
+        {
+            type: 'checklist',
+            badge: 'Buenas prácticas',
+            title: 'Aplicación estratégica',
+            instruction: 'Seleccioná prácticas que favorezcan una correcta aplicación de la estrategia.',
+            items: [
+                { text: 'Evaluar resultados', correct: true },
+                { text: 'Actuar sin revisar', correct: false },
+                { text: 'Ajustar acciones', correct: true },
+                { text: 'Mantener coherencia', correct: true }
+            ],
+            tutor: 'Pensá en revisar y alinear',
+            explanation: 'La aplicación estratégica requiere coherencia, evaluación y capacidad de ajuste.'
+        },
+        {
+            type: 'text',
+            badge: 'Seguimiento',
+            title: 'Control estratégico',
+            instruction: 'Explica por qué el seguimiento es parte esencial de una estrategia.',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                return (
+                    (v.includes('seguimiento') || v.includes('permite') || v.includes('controlar')) &&
+                    (v.includes('avanza') || v.includes('estrategia') || v.includes('detectar') || v.includes('planificado'))
+                );
+            },
+            tutor: 'Pensá en corregir el rumbo.',
+            explanation: 'El seguimiento permite controlar si la estrategia avanza según lo planificado y detectar desvíos a tiempo. Sin seguimiento, no es posible mejorar ni corregir decisiones.'
+        },
+        {
+            type: 'traffic',
+            badge: 'Control del proceso',
+            title: 'Gestión estratégica',
+            instruction: 'Indica si las afirmaciones son correctas o incorrectas.',
+            items: [
+                { text: 'La estrategia debe revisarse periódicamente', color: 'green' },
+                { text: 'El seguimiento mejora los resultados', color: 'green' },
+                { text: 'Una estrategia no necesita ajustes', color: 'red' }
+            ],
+            tutor: 'Revisar también es avanzar.',
+            explanation: 'La revisión y el seguimiento fortalecen la efectividad estratégica.'
+        },
+        {
+            type: 'text',
+            badge: 'Control del proceso',
+            title: 'Revisión estratégica',
+            instruction: 'Explica por qué una estrategia debe revisarse y ajustarse de manera periódica.',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                return (
+                    (v.includes('revisi') || v.includes('estrategia') || v.includes('necesaria')) &&
+                    (v.includes('verificar') || v.includes('coherente') || v.includes('contexto')) &&
+                    (v.includes('efectividad'))
+                );
+            },
+            tutor: 'Pensá en cómo evitar que una estrategia quede desactualizada.',
+            explanation: 'La revisión periódica de una estrategia es necesaria para verificar si las acciones siguen siendo coherentes con los objetivos y el contexto. Ajustar la estrategia permite corregir desvíos, mejorar resultados y adaptarse a cambios del entorno, evitando que las decisiones queden obsoletas o pierdan efectividad.'
+        },
+        {
+            type: 'checklist',
+            badge: 'Cierre práctico',
+            title: 'Uso adecuado de la estrategia',
+            instruction: 'Marcá las ideas que reflejan un uso correcto de la estrategia.',
+            items: [
+                { text: 'Definir objetivos', correct: true },
+                { text: 'Analizar el contexto', correct: true },
+                { text: 'Evaluar resultados', correct: true },
+                { text: 'Actuar sin planificación', correct: false }
+            ],
+            tutor: 'Pensá en proceso y coherencia.',
+            explanation: 'El uso correcto de la estrategia integra planificación, análisis y evaluación constante.'
+        }
+    ]
+};
+
+        let currentModule = '';
+        let currentIndex = 0;
+        let attemptCount = 0;
+        let lastAudioModule = null;
+
+        // ===== MAPEO DE MÓDULOS A AUDIOS =====
+        const moduloAudioMap = {
+            'sintesis': 'mensaje1',
+            'analisis': 'mensaje2',
+            'escenarios': 'mensaje3',
+            'practica': 'mensaje4'
+        };
+
+        function startModule(id) {
+            playSound('click');
+            currentModule = id;
+            currentIndex = 0;
+            attemptCount = 0;
+            lastAudioModule = id;
+
+            // Reproducir el audio del módulo correspondiente
+            const audioKey = moduloAudioMap[id];
+            if (audioKey) {
+                playAudio(audioKey);
+            }
+
+            document.getElementById('selectionScreen').style.display = 'none';
+            document.getElementById('activityScreen').classList.add('active');
+
+            setTimeout(loadActivity, 300);
+        }
+
+        function loadActivity() {
+            attemptCount = 0;
+
+            if (currentIndex >= modules[currentModule].length) {
+                // Reproducir "lolograste.mp3" al terminar TODAS las preguntas
+                playAudio('lolograste');
+                playSound('success');
+                alert('¡Excelente! Completaste este bloque.');
+                setTimeout(() => {
+                    location.reload();
+                }, 2000);
+                return;
+            }
+
+            const data = modules[currentModule][currentIndex];
+            const container = document.getElementById('activityContainer');
+
+            const msg = `Pregunta ${currentIndex + 1} de ${modules[currentModule].length}: ${data.tutor}`;
+            document.getElementById('tutorMessage').innerText = msg;
+
+            let html = `<span class="act-badge">${data.badge}</span>
+                        <h2 class="act-title">${data.title}</h2>
+                        <p class="act-instruction">${data.instruction}</p>`;
+
+            if (data.type === 'text') {
+                html += `<textarea id="txtInput" class="student-input" placeholder="Escribe tu respuesta con tus palabras..."></textarea>`;
+            } else if (data.type === 'blanks') {
+                html += `<div style="font-size:1.2rem; line-height:2.5;">`;
+                data.blanks.forEach((b, i) => {
+                    html += `${i + 1}. <input type="text" class="fill-input" data-ans="${b}"> <br>`;
+                });
+                html += `</div>`;
+            } else if (data.type === 'traffic') {
+                data.items.forEach((item, i) => {
+                    html += `<div class="traffic-row" id="row-${i}">
+                                <span>${item.text}</span>
+                                <div style="display:flex; gap:10px;">
+                                    <div class="traffic-btn bg-green" onclick="selTraffic(${i}, 'green')"></div>
+                                    <div class="traffic-btn bg-yellow" onclick="selTraffic(${i}, 'yellow')"></div>
+                                    <div class="traffic-btn bg-red" onclick="selTraffic(${i}, 'red')"></div>
+                                </div>
+                            </div>`;
+                });
+            } else if (data.type === 'checklist') {
+                data.items.forEach((item) => {
+                    html += `<div class="checklist-item" onclick="toggleCheck(this)" data-correct="${item.correct}">
+                                <div class="check-box"></div>
+                                <span>${item.text}</span>
+                            </div>`;
+                });
+            }
+
+            html += `<div id="feedback" class="feedback-area"></div>
+                     <button id="btnCheck" class="btn-action" onclick="validate()">Verificar respuesta</button>
+                     <button class="btn-action btn-back" onclick="location.reload()">Salir al menú</button>`;
+
+            container.innerHTML = html;
+            wireUiSounds();
+        }
+
+        let trafficAns = {};
+
+        function selTraffic(idx, color) {
+            trafficAns[idx] = color;
+            const row = document.getElementById(`row-${idx}`);
+            row.querySelectorAll('.traffic-btn').forEach(b => b.classList.remove('active'));
+            row.querySelector(`.bg-${color}`).classList.add('active');
+            playSound('click');
+        }
+
+        function toggleCheck(el) {
+            el.classList.toggle('selected');
+            el.querySelector('.check-box').innerText = el.classList.contains('selected') ? '✓' : '';
+
+            if (el.classList.contains('selected')) {
+                el.style.borderColor = 'var(--ficde-naranja)';
+                el.querySelector('.check-box').style.background = 'var(--ficde-naranja)';
+                el.querySelector('.check-box').style.borderColor = 'var(--ficde-naranja)';
+                el.querySelector('.check-box').style.color = 'white';
+            } else {
+                el.style.borderColor = 'transparent';
+                el.querySelector('.check-box').style.background = 'transparent';
+                el.querySelector('.check-box').style.borderColor = '#ccc';
+            }
+
+            playSound('click');
+        }
+
+        function validate() {
+            const data = modules[currentModule][currentIndex];
+            const feedback = document.getElementById('feedback');
+            let isCorrect = false;
+
+            if (data.type === 'text') {
+                const val = document.getElementById('txtInput').value;
+                isCorrect = data.validation(val);
+            } else if (data.type === 'blanks') {
+                const inputs = document.querySelectorAll('.fill-input');
+                let hits = 0;
+                inputs.forEach(inp => {
+                    const v = normalizar(inp.value);
+                    const ans = normalizar(inp.dataset.ans);
+                    if (v.length > 1 && ans.startsWith(v.slice(0, Math.max(2, Math.min(v.length, ans.length))))) hits++;
+                });
+                isCorrect = (hits === data.blanks.length);
+            } else if (data.type === 'traffic') {
+                let hits = 0;
+                data.items.forEach((item, i) => { if (trafficAns[i] === item.color) hits++; });
+                isCorrect = (hits === data.items.length);
+            } else if (data.type === 'checklist') {
+                let correct = true;
+                document.querySelectorAll('.checklist-item').forEach(item => {
+                    const sel = item.classList.contains('selected');
+                    const should = item.dataset.correct === 'true';
+                    if (sel !== should) correct = false;
+                });
+                isCorrect = correct;
+            }
+
+            feedback.style.display = 'block';
+
+            if (isCorrect) {
+                playAudio('correcto');
+                playSound('success');
+                feedback.className = 'feedback-area feedback-success';
+                feedback.innerHTML = `<strong>¡Muy bien!</strong><br>${data.explanation}`;
+                document.getElementById('btnCheck').innerText = 'Siguiente pregunta →';
+                document.getElementById('btnCheck').onclick = () => { currentIndex++; loadActivity(); };
+            } else {
+                attemptCount++;
+
+                if (attemptCount < 2) {
+                    playAudio('error1');
+                    feedback.className = 'feedback-area feedback-retry';
+                    feedback.innerHTML = `<strong>Buen intento.</strong> Revisá tu respuesta. Pista: ${data.tutor}`;
+                } else {
+                    playAudio('error2');
+                    feedback.className = 'feedback-area feedback-fail';
+                    feedback.innerHTML = `<strong>No pasa nada, aprendamos juntos:</strong><br>${data.explanation}`;
+                    document.getElementById('btnCheck').innerText = 'Entendido, continuar →';
+                    document.getElementById('btnCheck').onclick = () => { currentIndex++; loadActivity(); };
+                }
+            }
+        }
+
+        function replayTutorMessage() {
+            // Replay del último audio de módulo reproducido
+            if (lastAudioModule) {
+                const audioKey = moduloAudioMap[lastAudioModule];
+                if (audioKey) {
+                    playAudio(audioKey);
+                }
+            }
+        }
+    </script>
+</body>
+</html>
